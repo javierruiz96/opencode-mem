@@ -56,7 +56,6 @@ The plugin downloads automatically on next startup.
 ```typescript
 memory({ mode: "add", content: "Project uses microservices architecture" });
 memory({ mode: "search", query: "architecture decisions" });
-memory({ mode: "search", query: "architecture decisions", scope: "all-projects" });
 memory({ mode: "profile" });
 memory({ mode: "list", limit: 10 });
 ```
@@ -80,9 +79,6 @@ The plugin creates a full commented template at this path on first startup. This
   // "embeddingApiKey": "env://OPENAI_API_KEY",
   // "embeddingModel": "text-embedding-3-small",
 
-  "memory": {
-    "defaultScope": "project",
-  },
   "webServerEnabled": true,
   "webServerPort": 4747,
 
@@ -118,12 +114,6 @@ The plugin creates a full commented template at this path on first startup. This
   },
 }
 ```
-
-### Memory Scope
-
-- `scope: "project"`: query only the current project. This is the default.
-- `scope: "all-projects"`: query `search` / `list` across all project shards.
-- `memory.defaultScope` sets the default query scope when no explicit scope is provided.
 
 ### Sharing One Project Memory Across Nested Repos
 
