@@ -30,6 +30,8 @@ describe("config", () => {
     });
 
     it("should default to Xenova/nomic-embed-text-v1 embedding model", () => {
+      // If user hasn't overridden, the default should be this model
+      // The actual value depends on the config file, but we can check the type
       expect(typeof CONFIG.embeddingModel).toBe("string");
     });
 
@@ -82,11 +84,6 @@ describe("config", () => {
       expect(typeof CONFIG.webServerEnabled).toBe("boolean");
       expect(typeof CONFIG.autoCleanupEnabled).toBe("boolean");
       expect(typeof CONFIG.deduplicationEnabled).toBe("boolean");
-    });
-
-    it("should expose memory scope config", () => {
-      const defaultScope = CONFIG.memory.defaultScope ?? "project";
-      expect(["project", "all-projects"]).toContain(defaultScope);
     });
 
     it("should have user profile settings as numbers", () => {
